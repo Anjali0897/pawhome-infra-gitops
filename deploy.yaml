@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pawhome-deployment, namespace: default}
+spec:
+  selector: {matchLabels: {app: pawhome}}
+  template:
+    metadata: {labels: {app: pawhome}}
+    spec:
+      containers:
+      - name: pawhome
+        image: <account-id>.dkr.ecr.us-east-2.amazonaws.com/pawhome:app
+        ports: [{containerPort: 80}]
+        resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 256Mi}}
+        envFrom: [{configMapRef: {name: pawhome-config}}, {secretRef: {name: pawhome-secret}}]
+        livenessProbe: {httpGet: {path: /health.php, port: 80}, initialDelaySeconds: 10, periodSeconds: 10}
+        readinessProbe: {httpGet: {path: "/health.php?deep=1", port: 80}, initialDelaySeconds: 5, periodSeconds: 5}

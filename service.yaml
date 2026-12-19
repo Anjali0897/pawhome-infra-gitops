@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata: {name: pawhome-service, namespace: default}
+spec:
+  type: LoadBalancer
+  selector: {app: pawhome}
+  ports: [{port: 80, targetPort: 80}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mysqldb, namespace: default}
+spec:
+  type: ClusterIP
+  selector: {app: db}
+  ports: [{port: 3306, targetPort: 3306}]
