@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
       - name: mysql
-        image: <account-id>.dkr.ecr.us-east-2.amazonaws.com/pawhome:db
+        image: 732898121929.dkr.ecr.us-east-2.amazonaws.com/pawhome:db
         ports: [{containerPort: 3306}]
         resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {cpu: 500m, memory: 1Gi}}
         envFrom: [{secretRef: {name: pawhome-secret}}]

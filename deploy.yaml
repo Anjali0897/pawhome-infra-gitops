@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
       - name: pawhome
-        image: <account-id>.dkr.ecr.us-east-2.amazonaws.com/pawhome:app
+        image: 732898121929.dkr.ecr.us-east-2.amazonaws.com/pawhome:app
         ports: [{containerPort: 80}]
         resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: 500m, memory: 256Mi}}
         envFrom: [{configMapRef: {name: pawhome-config}}, {secretRef: {name: pawhome-secret}}]
